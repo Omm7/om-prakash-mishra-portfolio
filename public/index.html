@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Omm Prakash Roul - Software & Web Developer specializing in Java, React, and SAP. View my projects, skills, and contact information."
+    />
+    <meta
+      name="keywords"
+      content="Omm Prakash Portfolio, Omm Prakash Roul, Java Developer, Web Developer, React Developer, SAP Learner, Indian Developer"
+    />
+    <meta name="author" content="Omm Prakash Roul" />
+    <meta property="og:title" content="Omm Prakash Roul | Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio of Omm Prakash Roul - Software & Web Developer"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://omm-prakash-portfolio.vercel.app/"
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/assets/op-logo.jpg" />
+    <link rel="icon" href="%PUBLIC_URL%/assets/op-logo.jpg" type="image/jpg" />
+    <title>
+      Omm Prakash Portfolio | Software & Web Developer | Java, React, SAP
+    </title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    
+    <!-- Devicon -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"
+    />
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <!-- Modal container for project details -->
+    <div id="modal" class="modal">
+      <div class="modal-content p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-semibold" id="modal-title">
+            Project Details
+          </h3>
+          <button id="close-modal" class="text-xl">&times;</button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+  </body>
+</html>

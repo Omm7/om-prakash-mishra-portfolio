@@ -1,0 +1,1179 @@
+================================================================================
+                ULTRA-MODERN PORTFOLIO - COMPLETE ARCHITECTURE BLUEPRINT
+                        Full Implementation Guide & File Structure
+================================================================================
+
+PROJECT OVERVIEW
+================================================================================
+Name: Elite Developer Portfolio
+Type: Premium Single Page Application
+Framework: React 18+ with Framer Motion
+Themes: Neo-Dark, Minimal Light Pro, Aurora Dynamic
+Status: Complete Redesign - From Scratch
+
+TECH STACK
+================================================================================
+Core:
+- React 18.2.0
+- Framer Motion (advanced animations)
+- React Icons (icon library)
+- Canvas Confetti (celebration effects)
+- React Use (utility hooks)
+
+Styling:
+- CSS Modules / Custom CSS
+- CSS Custom Properties (CSS Variables)
+- GPU-Accelerated Animations
+- Glassmorphism Effects
+
+APIs & Integrations:
+- OpenWeather API (weather widget)
+- GitHub API (contribution graph)
+- Spotify API (currently playing - optional)
+- Formspree (contact form)
+
+================================================================================
+                            FILE STRUCTURE
+================================================================================
+
+portfolio_github_theme-main/
+│
+├── public/
+│   ├── assets/
+│   │   ├── images/
+│   │   │   ├── avatar.jpg
+│   │   │   ├── projects/
+│   │   │   │   ├── project1.jpg
+│   │   │   │   ├── project2.jpg
+│   │   │   │   └── project3.jpg
+│   │   │   └── testimonials/
+│   │   │       ├── person1.jpg
+│   │   │       └── person2.jpg
+│   │   └── videos/
+│   │       └── project-previews/
+│   ├── favicon.ico
+│   ├── manifest.json (PWA support)
+│   └── index.html
+│
+├── src/
+│   │
+│   ├── components/
+│   │   │
+│   │   ├── Hero/
+│   │   │   ├── Hero.jsx                 ✅ CREATED
+│   │   │   ├── Hero.css                 ✅ CREATED
+│   │   │   └── ParticleBackground.jsx   ⚠️ TO CREATE
+│   │   │
+│   │   ├── About/
+│   │   │   ├── About.jsx                ⚠️ TO CREATE
+│   │   │   ├── About.css                ⚠️ TO CREATE
+│   │   │   ├── Timeline.jsx             ⚠️ TO CREATE
+│   │   │   └── StatsCounter.jsx         ⚠️ TO CREATE
+│   │   │
+│   │   ├── Skills/
+│   │   │   ├── Skills.jsx               ⚠️ TO CREATE
+│   │   │   ├── Skills.css               ⚠️ TO CREATE
+│   │   │   ├── SkillRadar.jsx           ⚠️ TO CREATE
+│   │   │   └── SkillCategory.jsx        ⚠️ TO CREATE
+│   │   │
+│   │   ├── Projects/
+│   │   │   ├── Projects.jsx             ⚠️ TO CREATE
+│   │   │   ├── Projects.css             ⚠️ TO CREATE
+│   │   │   ├── ProjectCard.jsx          ⚠️ TO CREATE
+│   │   │   ├── ProjectModal.jsx         ⚠️ TO CREATE
+│   │   │   └── BentoGrid.jsx            ⚠️ TO CREATE
+│   │   │
+│   │   ├── Experience/
+│   │   │   ├── Experience.jsx           ⚠️ TO CREATE
+│   │   │   ├── Experience.css           ⚠️ TO CREATE
+│   │   │   ├── TimelineItem.jsx         ⚠️ TO CREATE
+│   │   │   └── Achievements.jsx         ⚠️ TO CREATE
+│   │   │
+│   │   ├── Testimonials/
+│   │   │   ├── Testimonials.jsx         ⚠️ TO CREATE
+│   │   │   ├── Testimonials.css         ⚠️ TO CREATE
+│   │   │   └── TestimonialCard.jsx      ⚠️ TO CREATE
+│   │   │
+│   │   ├── LiveFeatures/
+│   │   │   ├── LiveFeatures.jsx         ⚠️ TO CREATE
+│   │   │   ├── LiveFeatures.css         ⚠️ TO CREATE
+│   │   │   ├── WeatherWidget.jsx        ⚠️ TO CREATE
+│   │   │   ├── GitHubGraph.jsx          ⚠️ TO CREATE
+│   │   │   ├── SpotifyNowPlaying.jsx    ⚠️ TO CREATE
+│   │   │   └── StatusIndicator.jsx      ⚠️ TO CREATE
+│   │   │
+│   │   ├── Contact/
+│   │   │   ├── Contact.jsx              ⚠️ TO CREATE
+│   │   │   ├── Contact.css              ⚠️ TO CREATE
+│   │   │   ├── ContactForm.jsx          ⚠️ TO CREATE
+│   │   │   └── SocialLinks.jsx          ⚠️ TO CREATE
+│   │   │
+│   │   ├── Footer/
+│   │   │   ├── Footer.jsx               ⚠️ TO CREATE
+│   │   │   ├── Footer.css               ⚠️ TO CREATE
+│   │   │   └── Terminal.jsx             ⚠️ TO CREATE
+│   │   │
+│   │   ├── Navigation/
+│   │   │   ├── Navbar.jsx               ⚠️ TO CREATE
+│   │   │   ├── Navbar.css               ⚠️ TO CREATE
+│   │   │   ├── ThemeToggle.jsx          ⚠️ TO CREATE
+│   │   │   └── MobileMenu.jsx           ⚠️ TO CREATE
+│   │   │
+│   │   ├── UI/
+│   │   │   ├── Button.jsx               ⚠️ TO CREATE
+│   │   │   ├── Card.jsx                 ⚠️ TO CREATE
+│   │   │   ├── Badge.jsx                ⚠️ TO CREATE
+│   │   │   ├── Modal.jsx                ⚠️ TO CREATE
+│   │   │   ├── Loader.jsx               ⚠️ TO CREATE
+│   │   │   └── Toast.jsx                ⚠️ TO CREATE
+│   │   │
+│   │   └── Utilities/
+│   │       ├── CustomCursor.jsx         ⚠️ TO CREATE
+│   │       ├── CommandPalette.jsx       ⚠️ TO CREATE
+│   │       ├── ScrollProgress.jsx       ⚠️ TO CREATE
+│   │       ├── PageTransition.jsx       ⚠️ TO CREATE
+│   │       └── ScrollToTop.jsx          ⚠️ TO CREATE
+│   │
+│   ├── contexts/
+│   │   ├── ThemeContext.jsx             ✅ CREATED
+│   │   └── CommandPaletteContext.jsx    ⚠️ TO CREATE
+│   │
+│   ├── hooks/
+│   │   ├── useScrollReveal.js           ⚠️ TO CREATE
+│   │   ├── useParallax.js               ⚠️ TO CREATE
+│   │   ├── useMousePosition.js          ⚠️ TO CREATE
+│   │   ├── useKeyboardShortcut.js       ⚠️ TO CREATE
+│   │   └── useSound.js                  ⚠️ TO CREATE
+│   │
+│   ├── utils/
+│   │   ├── animations.js                ⚠️ TO CREATE
+│   │   ├── constants.js                 ⚠️ TO CREATE
+│   │   └── helpers.js                   ⚠️ TO CREATE
+│   │
+│   ├── data/
+│   │   ├── portfolio.js                 ⚠️ TO CREATE
+│   │   ├── skills.js                    ⚠️ TO CREATE
+│   │   ├── projects.js                  ⚠️ TO CREATE
+│   │   ├── experience.js                ⚠️ TO CREATE
+│   │   └── testimonials.js              ⚠️ TO CREATE
+│   │
+│   ├── styles/
+│   │   ├── globals.css                  ✅ CREATED
+│   │   ├── animations.css               ⚠️ TO CREATE
+│   │   └── utilities.css                ⚠️ TO CREATE
+│   │
+│   ├── App.jsx                          ⚠️ TO REBUILD
+│   ├── index.js                         ⚠️ TO UPDATE
+│   └── index.css                        ⚠️ TO UPDATE
+│
+├── package.json
+├── .gitignore
+└── README.md
+
+================================================================================
+                        COMPONENT IMPLEMENTATION GUIDE
+================================================================================
+
+1. HERO SECTION (✅ Already Created)
+================================================================================
+Status: COMPLETE
+Location: src/components/Hero/
+
+Features Implemented:
+- Full-screen immersive layout
+- 3D parallax mouse movement
+- Animated particle background
+- Glitch text effect on name
+- Dynamic role typing with cursor
+- Magnetic hover on CTA buttons
+- Social links with micro-interactions
+- 3D animated avatar/visual
+- Scroll indicator
+
+Additional Component Needed:
+- ParticleBackground.jsx (separate reusable component)
+
+
+2. ABOUT SECTION - Story-Driven Timeline
+================================================================================
+File: src/components/About/About.jsx
+
+Key Features:
+- Scroll-activated timeline
+- Animated profile card with glassmorphism
+- Stats counters (years experience, projects, tech stack count, clients)
+- Personal journey story
+- Skills overview
+- Downloadable resume button
+
+Structure:
+```jsx
+<section className="about-section">
+  <div className="container">
+    <SectionHeader title="About Me" subtitle="My Journey" />
+    
+    <div className="about-grid">
+      <div className="about-content">
+        <ProfileCard />
+        <StatsCounter stats={statsData} />
+      </div>
+      
+      <div className="about-timeline">
+        <Timeline items={journeyData} />
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+Animation Pattern:
+- Scroll-triggered fade-in with stagger
+- Counter animation on viewport entry
+- Timeline items appear sequentially
+- Profile card has parallax depth
+
+
+3. SKILLS SECTION - Next-Gen Showcase
+================================================================================
+File: src/components/Skills/Skills.jsx
+
+Design Options (Choose One):
+a) Interactive Skill Radar Chart
+b) 3D Rotating Skill Globe
+c) Animated Category Tabs with Icons
+
+Recommended: Animated Category Tabs (best balance)
+
+Structure:
+```jsx
+<section className="skills-section">
+  <div className="container">
+    <SectionHeader title="Tech Stack" subtitle="What I Work With" />
+    
+    <div className="skills-tabs">
+      {categories.map(cat => (
+        <CategoryTab key={cat.id} {...cat} />
+      ))}
+    </div>
+    
+    <div className="skills-grid">
+      {filteredSkills.map(skill => (
+        <SkillCard 
+          key={skill.id}
+          icon={skill.icon}
+          name={skill.name}
+          level={skill.level}
+          experience={skill.experience}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+```
+
+Animation Features:
+- Tab switching with smooth transitions
+- Skill cards: floating animation + physics-based hover
+- Progress bars animate on scroll
+- Tooltip appears on hover with experience details
+- Staggered entrance animation
+
+
+4. PROJECTS SECTION - Premium Bento Grid
+================================================================================
+File: src/components/Projects/Projects.jsx
+
+Layout: Bento Grid (Pinterest-style masonry)
+
+Features:
+- Variable card sizes (featured projects larger)
+- Video preview on hover
+- Cinematic hover effects (scale, blur, glow)
+- Click opens detailed modal
+- Filter by technology
+
+ProjectCard Features:
+- Image with overlay gradient
+- Tech stack badges
+- Title + short description
+- Hover: video preview or animated screenshot
+- GitHub + Live Demo buttons with glow
+
+ProjectModal Features:
+- Large preview
+- Architecture diagram
+- Tech stack details
+- Challenges & solutions
+- Performance metrics
+- Links with animated icons
+
+Structure:
+```jsx
+<section className="projects-section">
+  <div className="container">
+    <SectionHeader title="Featured Work" />
+    
+    <ProjectFilter 
+      technologies={allTech}
+      onFilter={handleFilter}
+    />
+    
+    <BentoGrid>
+      {filteredProjects.map(project => (
+        <ProjectCard 
+          key={project.id}
+          {...project}
+          onClick={() => openModal(project)}
+        />
+      ))}
+    </BentoGrid>
+    
+    <ProjectModal 
+      isOpen={modalOpen}
+      project={selectedProject}
+      onClose={closeModal}
+    />
+  </div>
+</section>
+```
+
+
+5. EXPERIENCE & ACHIEVEMENTS SECTION
+================================================================================
+File: src/components/Experience/Experience.jsx
+
+Layout: Vertical Timeline (scroll-linked)
+
+Features:
+- Animated timeline line that fills as you scroll
+- Each timeline item has:
+  - Company logo
+  - Role title
+  - Duration
+  - Responsibilities (bullet points)
+  - Technologies used
+  - Achievement highlights
+
+Achievements Grid:
+- Certificates with hover expansion
+- Awards and recognitions
+- Badge collection
+- Download certificates
+
+Animation:
+- Timeline fills based on scroll position
+- Items appear with stagger when in viewport
+- Badges have entrance animation
+- Hover effects with depth
+
+
+6. TESTIMONIALS - Glassmorphic Carousel
+================================================================================
+File: src/components/Testimonials/Testimonials.jsx
+
+Layout: Carousel with glassmorphism
+
+Features:
+- Auto-scroll (with pause on hover)
+- Drag to navigate
+- Smooth infinite loop
+- Star rating animation
+- Profile image with hover expansion
+
+TestimonialCard Structure:
+- Glass card effect
+- Quote text
+- Star rating (animated)
+- Author name + role + company
+- Profile image
+- LinkedIn link
+
+Controls:
+- Prev/Next arrows
+- Dot indicators
+- Drag/swipe support
+
+Animation:
+- Cards slide smoothly
+- Stars fill sequentially
+- Profile image scales on hover
+- Card lifts with shadow
+
+
+7. LIVE FEATURES SECTION - Interactive Widgets
+================================================================================
+File: src/components/LiveFeatures/LiveFeatures.jsx
+
+Widget Grid (2x2 or flexible):
+
+a) Weather Widget:
+   - Current location detection
+   - Temperature, conditions, icon
+   - Clean minimalist design
+   - Updates every 30 mins
+
+b) GitHub Contribution Graph:
+   - Fetch from GitHub API
+   - Display activity heatmap
+   - Hover shows commit count
+   - Links to GitHub profile
+
+c) Spotify Now Playing:
+   - Show current track (if listening)
+   - Album art
+   - Song name + artist
+   - Animated equalizer bars
+   - Links to Spotify
+
+d) Status Indicator:
+   - Available / Busy / Away
+   - Toggle manually or auto-set
+   - Pulsing indicator
+   - Custom status message
+
+Structure:
+```jsx
+<section className="live-features-section">
+  <div className="container">
+    <SectionHeader title="Live Status" />
+    
+    <div className="widgets-grid">
+      <WeatherWidget />
+      <GitHubGraph username="your-github" />
+      <SpotifyNowPlaying />
+      <StatusIndicator />
+    </div>
+  </div>
+</section>
+```
+
+
+8. CONTACT SECTION - Premium Form
+================================================================================
+File: src/components/Contact/Contact.jsx
+
+Features:
+- Floating label inputs
+- Live validation with animation
+- Character count on textarea
+- Submit with loading state
+- Success: confetti + checkmark animation
+- Error: shake + error message
+- Social links with hover effects
+- Optional: calendar booking link
+
+Form Fields:
+- Name (required, min 2 chars)
+- Email (required, valid format)
+- Subject (required)
+- Message (required, min 10 chars)
+
+Animation:
+- Labels float up on focus
+- Error shake animation
+- Success: form fades out, success message fades in with confetti
+- Submit button: ripple + loading spinner
+
+Structure:
+```jsx
+<section className="contact-section">
+  <div className="container">
+    <div className="contact-grid">
+      <div className="contact-info">
+        <h2>Let's Connect</h2>
+        <p>Have a project in mind? Let's talk!</p>
+        <SocialLinks />
+        <ContactDetails />
+      </div>
+      
+      <ContactForm onSubmit={handleSubmit} />
+    </div>
+  </div>
+</section>
+```
+
+
+9. FOOTER - Creative Terminal
+================================================================================
+File: src/components/Footer/Footer.jsx
+
+Design: Interactive Terminal Interface
+
+Features:
+- Command prompt input
+- Command history
+- Output display
+- Easter eggs
+
+Available Commands:
+- help          → Show all commands
+- about         → About information
+- skills        → List skills
+- projects      → List projects
+- contact       → Contact info
+- resume        → Download resume
+- theme [name]  → Change theme
+- clear         → Clear terminal
+- sudo rm -rf / → Easter egg (fun message)
+- matrix        → Matrix rain effect
+- konami        → Konami code easter egg
+
+Structure:
+```jsx
+<footer className="footer-section">
+  <div className="container">
+    <Terminal 
+      commands={terminalCommands}
+      onCommand={handleCommand}
+    />
+    
+    <div className="footer-links">
+      <p>© 2025 Om Prakash Mishra</p>
+      <nav>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+```
+
+
+10. NAVIGATION - Modern Navbar
+================================================================================
+File: src/components/Navigation/Navbar.jsx
+
+Features:
+- Fixed on scroll (with blur background)
+- Active section highlighting
+- Smooth scroll to sections
+- Theme toggle button
+- Accent color picker
+- Mobile hamburger menu
+- Logo with animation
+
+Structure:
+```jsx
+<nav className="navbar">
+  <div className="container navbar-content">
+    <Logo />
+    
+    <NavLinks 
+      links={navLinks}
+      activeSection={activeSection}
+    />
+    
+    <div className="navbar-actions">
+      <ThemeToggle />
+      <AccentPicker />
+      <MobileMenuButton onClick={toggleMenu} />
+    </div>
+  </div>
+  
+  <MobileMenu isOpen={menuOpen} onClose={closeMenu} />
+</nav>
+```
+
+
+================================================================================
+                        WOW FEATURES IMPLEMENTATION
+================================================================================
+
+1. CUSTOM CURSOR
+================================================================================
+File: src/components/Utilities/CustomCursor.jsx
+
+Features:
+- Custom dot + outline cursor
+- Follows mouse with smooth spring physics
+- Grows on hover over interactive elements
+- Changes color based on element type
+- Hide default cursor
+
+Implementation:
+```jsx
+const CustomCursor = () => {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+  
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setPosition({ x: e.clientX, y: e.clientY });
+    };
+    
+    const handleMouseEnter = () => setIsHovering(true);
+    const handleMouseLeave = () => setIsHovering(false);
+    
+    window.addEventListener('mousemove', handleMouseMove);
+    
+    const interactiveElements = document.querySelectorAll('a, button');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', handleMouseEnter);
+      el.addEventListener('mouseleave', handleMouseLeave);
+    });
+    
+    return () => {
+      // cleanup
+    };
+  }, []);
+  
+  return (
+    <>
+      <motion.div 
+        className="cursor-dot"
+        animate={{ x: position.x - 4, y: position.y - 4 }}
+      />
+      <motion.div 
+        className="cursor-outline"
+        animate={{ 
+          x: position.x - 20, 
+          y: position.y - 20,
+          scale: isHovering ? 1.5 : 1
+        }}
+      />
+    </>
+  );
+};
+```
+
+
+2. COMMAND PALETTE (⌘K / Ctrl+K)
+================================================================================
+File: src/components/Utilities/CommandPalette.jsx
+
+Features:
+- Opens with ⌘K or Ctrl+K
+- Fuzzy search
+- Quick navigation
+- Theme switching
+- Quick actions (download resume, contact)
+- Recent commands
+- Keyboard navigation
+
+Structure:
+```jsx
+const CommandPalette = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [filteredCommands, setFilteredCommands] = useState([]);
+  
+  const commands = [
+    { id: 'home', label: 'Go to Home', action: () => scrollTo('home') },
+    { id: 'about', label: 'Go to About', action: () => scrollTo('about') },
+    { id: 'projects', label: 'Go to Projects', action: () => scrollTo('projects') },
+    { id: 'contact', label: 'Go to Contact', action: () => scrollTo('contact') },
+    { id: 'theme-dark', label: 'Theme: Neo Dark', action: () => changeTheme('neo-dark') },
+    { id: 'theme-light', label: 'Theme: Minimal Light', action: () => changeTheme('minimal-light') },
+    { id: 'theme-aurora', label: 'Theme: Aurora', action: () => changeTheme('aurora') },
+    { id: 'resume', label: 'Download Resume', action: downloadResume },
+  ];
+  
+  useKeyboardShortcut('k', { ctrl: true, cmd: true }, () => {
+    setIsOpen(true);
+  });
+  
+  // ... filter and navigation logic
+  
+  return (
+    <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <div className="command-palette">
+        <input 
+          type="text"
+          placeholder="Type a command or search..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          autoFocus
+        />
+        
+        <div className="command-list">
+          {filteredCommands.map((cmd, index) => (
+            <CommandItem 
+              key={cmd.id}
+              {...cmd}
+              isSelected={index === selectedIndex}
+            />
+          ))}
+        </div>
+      </div>
+    </Modal>
+  );
+};
+```
+
+
+3. SCROLL PROGRESS INDICATOR
+================================================================================
+File: src/components/Utilities/ScrollProgress.jsx
+
+Simple progress bar at top of page:
+```jsx
+const ScrollProgress = () => {
+  const [progress, setProgress] = useState(0);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrolled / total) * 100;
+      setProgress(progress);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  
+  return (
+    <div className="scroll-progress">
+      <motion.div 
+        className="progress-bar"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  );
+};
+```
+
+
+4. PAGE TRANSITION LOADER
+================================================================================
+File: src/components/Utilities/PageTransition.jsx
+
+Animated loader between sections:
+```jsx
+const PageTransition = ({ isLoading }) => {
+  return (
+    <AnimatePresence>
+      {isLoading && (
+        <motion.div 
+          className="page-transition"
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          exit={{ scaleY: 0 }}
+        >
+          <div className="loader-content">
+            <motion.div 
+              className="loader-logo"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+```
+
+
+5. SOUND EFFECTS TOGGLE
+================================================================================
+File: src/hooks/useSound.js
+
+Optional sound effects for interactions:
+```jsx
+const useSound = () => {
+  const [enabled, setEnabled] = useState(false);
+  
+  const play = (soundName) => {
+    if (!enabled) return;
+    
+    const audio = new Audio(`/sounds/${soundName}.mp3`);
+    audio.volume = 0.3;
+    audio.play().catch(() => {});
+  };
+  
+  return { play, enabled, setEnabled };
+};
+
+// Usage:
+// const { play } = useSound();
+// <button onClick={() => play('click')}>Click Me</button>
+```
+
+
+================================================================================
+                        CUSTOM HOOKS IMPLEMENTATION
+================================================================================
+
+1. useScrollReveal Hook
+================================================================================
+File: src/hooks/useScrollReveal.js
+
+```javascript
+import { useEffect, useRef, useState } from 'react';
+
+export const useScrollReveal = (options = {}) => {
+  const ref = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (options.once) {
+            observer.unobserve(entry.target);
+          }
+        } else if (!options.once) {
+          setIsVisible(false);
+        }
+      },
+      {
+        threshold: options.threshold || 0.1,
+        rootMargin: options.rootMargin || '0px'
+      }
+    );
+    
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+    
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, [options.once, options.threshold, options.rootMargin]);
+  
+  return [ref, isVisible];
+};
+```
+
+
+2. useParallax Hook
+================================================================================
+File: src/hooks/useParallax.js
+
+```javascript
+import { useEffect, useState } from 'react';
+
+export const useParallax = (speed = 0.5) => {
+  const [offset, setOffset] = useState(0);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      setOffset(window.pageYOffset * speed);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [speed]);
+  
+  return offset;
+};
+```
+
+
+3. useMousePosition Hook
+================================================================================
+File: src/hooks/useMousePosition.js
+
+```javascript
+import { useEffect, useState } from 'react';
+
+export const useMousePosition = () => {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setPosition({ x: e.clientX, y: e.clientY });
+    };
+    
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+  
+  return position;
+};
+```
+
+
+4. useKeyboardShortcut Hook
+================================================================================
+File: src/hooks/useKeyboardShortcut.js
+
+```javascript
+import { useEffect } from 'react';
+
+export const useKeyboardShortcut = (key, modifiers = {}, callback) => {
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const { ctrl, cmd, shift, alt } = modifiers;
+      
+      const matchesModifiers = 
+        (!ctrl || e.ctrlKey) &&
+        (!cmd || e.metaKey) &&
+        (!shift || e.shiftKey) &&
+        (!alt || e.altKey);
+      
+      if (e.key.toLowerCase() === key.toLowerCase() && matchesModifiers) {
+        e.preventDefault();
+        callback(e);
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [key, modifiers, callback]);
+};
+```
+
+
+================================================================================
+                        DATA STRUCTURE EXAMPLES
+================================================================================
+
+1. Portfolio Data
+================================================================================
+File: src/data/portfolio.js
+
+```javascript
+export const personalInfo = {
+  name: "Om Prakash Mishra",
+  title: "Full Stack Developer",
+  email: "contact@example.com",
+  location: "India",
+  bio: "Passionate developer crafting pixel-perfect experiences...",
+  avatar: "/assets/om mishra.jpg",
+  resume: "/assets/resume.pdf",
+  social: {
+    github: "https://github.com/yourusername",
+    linkedin: "https://linkedin.com/in/yourusername",
+    twitter: "https://twitter.com/yourusername",
+    instagram: "https://instagram.com/yourusername"
+  },
+  stats: {
+    yearsExperience: 5,
+    projectsCompleted: 50,
+    technologiesUsed: 25,
+    clientsSatisfied: 30
+  }
+};
+```
+
+
+2. Skills Data
+================================================================================
+File: src/data/skills.js
+
+```javascript
+export const skills = [
+  {
+    id: 1,
+    name: "React",
+    category: "Frontend",
+    level: 95,
+    icon: "devicon-react-original",
+    experience: "3 years",
+    description: "Building complex SPAs and component libraries"
+  },
+  {
+    id: 2,
+    name: "Node.js",
+    category: "Backend",
+    level: 90,
+    icon: "devicon-nodejs-plain",
+    experience: "3 years",
+    description: "RESTful APIs and microservices"
+  },
+  // ... more skills
+];
+
+export const skillCategories = [
+  { id: "all", label: "All", icon: "⚡" },
+  { id: "frontend", label: "Frontend", icon: "🎨" },
+  { id: "backend", label: "Backend", icon: "⚙️" },
+  { id: "database", label: "Database", icon: "💾" },
+  { id: "tools", label: "Tools", icon: "🛠️" }
+];
+```
+
+
+3. Projects Data
+================================================================================
+File: src/data/projects.js
+
+```javascript
+export const projects = [
+  {
+    id: 1,
+    title: "Movie Trailer Website",
+    description: "React-based movie discovery platform with trailer previews",
+    longDescription: "Full-featured movie discovery application...",
+    image: "/assets/movie trailer.png",
+    video: "/assets/videos/movie-preview.mp4",
+    category: "Web App",
+    featured: true,
+    technologies: ["React", "API Integration", "CSS3"],
+    challenges: "Implementing smooth video playback and API rate limiting",
+    solutions: "Used video lazy loading and request caching",
+    performance: {
+      lighthouse: 95,
+      loadTime: "1.2s"
+    },
+    links: {
+      github: "https://github.com/...",
+      live: "https://..."
+    },
+    architecture: "/assets/architecture-diagram.png"
+  },
+  // ... more projects
+];
+```
+
+
+================================================================================
+                        STEP-BY-STEP BUILD GUIDE
+================================================================================
+
+PHASE 1: Foundation (Day 1)
+--------------------------------------------------------------------------------
+✅ Install dependencies (DONE)
+⬜ Update index.js with ThemeProvider
+⬜ Create base data files (portfolio.js, skills.js, projects.js, etc.)
+⬜ Setup custom hooks (useScrollReveal, useParallax, etc.)
+⬜ Create UI components (Button, Card, Badge, Modal, Loader)
+
+PHASE 2: Core Sections (Day 2-3)
+--------------------------------------------------------------------------------
+⬜ Build Navigation component with theme toggle
+⬜ Complete About section with timeline
+⬜ Build Skills section with category tabs
+⬜ Create Projects section with bento grid and modal
+⬜ Add scroll reveal animations to all sections
+
+PHASE 3: Advanced Features (Day 4)
+--------------------------------------------------------------------------------
+⬜ Build Experience timeline
+⬜ Create Testimonials carousel
+⬜ Implement Live Features widgets
+⬜ Build Contact form with validation
+⬜ Create Footer terminal
+
+PHASE 4: WOW Features (Day 5)
+--------------------------------------------------------------------------------
+⬜ Implement Custom Cursor
+⬜ Build Command Palette (⌘K)
+⬜ Add Scroll Progress indicator
+⬜ Create Page Transitions
+⬜ Add Sound effects toggle (optional)
+⬜ Implement Scroll to Top button
+
+PHASE 5: Polish & Optimization (Day 6)
+--------------------------------------------------------------------------------
+⬜ Add loading states and skeletons
+⬜ Implement lazy loading for images
+⬜ Code splitting for components
+⬜ Add PWA support
+⬜ Optimize animations for mobile
+⬜ Test all interactions
+⬜ Cross-browser testing
+⬜ Accessibility audit
+⬜ Performance optimization (Lighthouse 90+)
+
+PHASE 6: Deploy (Day 7)
+--------------------------------------------------------------------------------
+⬜ Build production bundle
+⬜ Deploy to Vercel/Netlify
+⬜ Test production build
+⬜ Setup custom domain
+⬜ Add analytics
+⬜ Create README with features
+
+
+================================================================================
+                        QUICK START COMMANDS
+================================================================================
+
+1. Start Development:
+   npm start
+
+2. Build for Production:
+   npm run build
+
+3. Test Build Locally:
+   npm install -g serve
+   serve -s build
+
+4. Check Bundle Size:
+   npm run build
+   # Check build/static folder sizes
+
+
+================================================================================
+                        IMPLEMENTATION PRIORITY
+================================================================================
+
+MUST HAVE (Launch Blockers):
+1. Hero Section ✅
+2. About Section
+3. Projects Section
+4. Contact Form
+5. Navigation
+6. Theme System ✅
+
+SHOULD HAVE (Week 1):
+7. Skills Section
+8. Experience Timeline
+9. Testimonials Carousel
+10. Custom Cursor
+11. Scroll Progress
+
+NICE TO HAVE (Week 2):
+12. Command Palette
+13. Live Features Widgets
+14. Terminal Footer
+15. Sound Effects
+16. Easter Eggs
+
+
+================================================================================
+                        PERFORMANCE TARGETS
+================================================================================
+
+Lighthouse Scores:
+- Performance: 95+
+- Accessibility: 95+
+- Best Practices: 95+
+- SEO: 95+
+
+Load Times:
+- First Contentful Paint: < 1.5s
+- Time to Interactive: < 3s
+- Total Bundle Size: < 300KB (gzipped)
+
+Animation Performance:
+- 60 FPS smooth animations
+- No jank on scroll
+- Optimized for mobile
+
+
+================================================================================
+                        NEXT STEPS
+================================================================================
+
+1. Review this architecture document thoroughly
+2. Understand the component hierarchy
+3. Start with Phase 1: Foundation
+4. Follow the step-by-step guide
+5. Test each component individually
+6. Integrate components into main App
+7. Add animations progressively
+8. Optimize and polish
+9. Deploy and celebrate! 🎉
+
+
+================================================================================
+                        NEED HELP?
+================================================================================
+
+For specific component implementation:
+- Ask for detailed code for any component
+- Request animation patterns
+- Get CSS examples
+- Debug specific issues
+
+This blueprint gives you the complete vision.
+Build it step by step, test thoroughly, and create something amazing!
+
+================================================================================
