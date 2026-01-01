@@ -1,10 +1,13 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-  SiReact, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiTailwindcss,
-  SiNodedotjs, SiExpress, SiMongodb, SiPostgresql, SiPython, SiDjango,
-  SiGit, SiDocker, SiKubernetes, SiAmazonwebservices, SiFigma, SiAdobe
+  SiReact, SiJavascript, SiHtml5, SiCss3, SiTailwindcss, SiBootstrap,
+  SiNodedotjs, SiExpress, SiMysql,
+  SiGit, SiGithub, SiApache, SiFigma, SiEclipseide
 } from 'react-icons/si';
+import { DiJava } from 'react-icons/di';
+import { FaCode } from 'react-icons/fa';
+import { VscCode } from 'react-icons/vsc';
 import './Skills.css';
 
 const Skills = () => {
@@ -17,36 +20,36 @@ const Skills = () => {
       icon: <SiReact />,
       color: '#61dafb',
       skills: [
-        { name: 'React', icon: <SiReact />, level: 95 },
-        { name: 'JavaScript', icon: <SiJavascript />, level: 90 },
-        { name: 'TypeScript', icon: <SiTypescript />, level: 85 },
+        { name: 'React.js', icon: <SiReact />, level: 90 },
+        { name: 'JavaScript', icon: <SiJavascript />, level: 88 },
         { name: 'HTML5', icon: <SiHtml5 />, level: 95 },
-        { name: 'CSS3', icon: <SiCss3 />, level: 90 },
-        { name: 'Tailwind CSS', icon: <SiTailwindcss />, level: 88 },
+        { name: 'CSS3', icon: <SiCss3 />, level: 92 },
+        { name: 'Tailwind CSS', icon: <SiTailwindcss />, level: 85 },
+        { name: 'Bootstrap', icon: <SiBootstrap />, level: 80 },
       ]
     },
     {
-      title: 'Backend Development',
-      icon: <SiNodedotjs />,
-      color: '#68a063',
+      title: 'Backend & Languages',
+      icon: <DiJava />,
+      color: '#f89820',
       skills: [
-        { name: 'Node.js', icon: <SiNodedotjs />, level: 90 },
-        { name: 'Express', icon: <SiExpress />, level: 85 },
-        { name: 'MongoDB', icon: <SiMongodb />, level: 80 },
-        { name: 'PostgreSQL', icon: <SiPostgresql />, level: 82 },
-        { name: 'Python', icon: <SiPython />, level: 75 },
-        { name: 'Django', icon: <SiDjango />, level: 70 },
+        { name: 'Java', icon: <DiJava />, level: 90 },
+        { name: 'Node.js', icon: <SiNodedotjs />, level: 85 },
+        { name: 'Express.js', icon: <SiExpress />, level: 82 },
+        { name: 'MySQL', icon: <SiMysql />, level: 88 },
+        { name: 'C', icon: <FaCode />, level: 75 },
       ]
     },
     {
-      title: 'DevOps & Tools',
-      icon: <SiDocker />,
-      color: '#2496ed',
+      title: 'Tools & Platforms',
+      icon: <SiGit />,
+      color: '#f05032',
       skills: [
-        { name: 'Git', icon: <SiGit />, level: 92 },
-        { name: 'Docker', icon: <SiDocker />, level: 80 },
-        { name: 'Kubernetes', icon: <SiKubernetes />, level: 70 },
-        { name: 'AWS', icon: <SiAmazonwebservices />, level: 75 },
+        { name: 'Git', icon: <SiGit />, level: 90 },
+        { name: 'GitHub', icon: <SiGithub />, level: 88 },
+        { name: 'VS Code', icon: <VscCode />, level: 95 },
+        { name: 'Apache Tomcat', icon: <SiApache />, level: 80 },
+        { name: 'Eclipse', icon: <SiEclipseide />, level: 75 },
       ]
     },
     {
@@ -54,8 +57,8 @@ const Skills = () => {
       icon: <SiFigma />,
       color: '#f24e1e',
       skills: [
-        { name: 'Figma', icon: <SiFigma />, level: 85 },
-        { name: 'Adobe XD', icon: <SiAdobe />, level: 80 },
+        { name: 'Figma', icon: <SiFigma />, level: 78 },
+        { name: 'Responsive Design', icon: <SiCss3 />, level: 90 },
       ]
     }
   ];

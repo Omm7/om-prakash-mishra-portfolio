@@ -50,10 +50,10 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: <FiGithub />, href: 'https://github.com', label: 'GitHub' },
-    { icon: <FiLinkedin />, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: <FiTwitter />, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: <FiMail />, href: 'mailto:hello@example.com', label: 'Email' },
+    { icon: <FiGithub />, href: 'https://github.com/Omm7', label: 'GitHub' },
+    { icon: <FiLinkedin />, href: 'https://www.linkedin.com/in/omm-prakash-roul', label: 'LinkedIn' },
+    { icon: <FiTwitter />, href: 'https://lnkd.in/gYePAYaQ', label: 'DEV Community' },
+    { icon: <FiMail />, href: 'mailto:roulommprakash5@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -133,7 +133,7 @@ const Footer = () => {
         {/* Footer Bottom */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {currentYear} Your Portfolio. All rights reserved.
+            © {currentYear} Omm Prakash Roul. All rights reserved.
           </p>
           <p className="footer-made">
             Designed & Built with <span className="heart">♥</span> using React + Framer Motion

@@ -6,85 +6,106 @@ import './Projects.css';
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [filter, setFilter] = useState('all');
+  const [hoveredCard, setHoveredCard] = useState(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+
+  const handleMouseMove = (e, cardId) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -10;
+    const rotateY = ((x - centerX) / centerX) * 10;
+    
+    setHoveredCard(cardId);
+    setMousePosition({ x: rotateX, y: rotateY });
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredCard(null);
+    setMousePosition({ x: 0, y: 0 });
+  };
 
   const projects = [
     {
       id: 1,
-      title: 'E-Commerce Platform',
+      title: 'Doctor-Patient Portal',
       category: 'fullstack',
-      description: 'Full-featured online shopping platform with payment integration',
-      longDescription: 'A comprehensive e-commerce solution built with React, Node.js, and MongoDB. Features include user authentication, product management, shopping cart, payment processing with Stripe, order tracking, and admin dashboard.',
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=800',
-      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      github: 'https://github.com',
-      live: 'https://example.com',
+      description: 'Full-stack web application to manage doctor and patient interactions',
+      longDescription: 'Built a full-stack web application to manage doctor and patient interactions. Implemented patient registration, appointment booking, and role-based access. Integrated AI assistance using OpenAI API for user guidance. Designed dynamic JSP pages with responsive UI and database connectivity. Currently for some technical issues, live link is not working.',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800',
+      tags: ['Java', 'JSP', 'JSTL', 'MySQL', 'OpenAI API', 'Bootstrap'],
+      github: '',
+      live: '',
       featured: true,
       size: 'large'
     },
     {
       id: 2,
-      title: 'AI Task Manager',
+      title: 'AI-Based Learning Platform',
+      category: 'fullstack',
+      description: 'AI-powered learning platform for interactive educational support',
+      longDescription: 'Developed an AI-powered learning platform for interactive educational support. Implemented AI-generated explanations using Gemini API. Designed REST APIs for user and content management. Focused on scalability and real-time responses.',
+      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800',
+      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Gemini API'],
+      github: 'https://github.com/Omm7/Smart_Gita',
+      live: 'https://smart-gita.vercel.app/',
+      featured: true,
+      size: 'large'
+    },
+    {
+      id: 3,
+      title: 'TrailerWave',
       category: 'frontend',
-      description: 'Smart task management with AI-powered suggestions',
-      longDescription: 'An intelligent task management application that uses AI to prioritize tasks, suggest optimal scheduling, and provide productivity insights. Built with React and integrated with OpenAI API.',
-      image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800',
-      tags: ['React', 'AI/ML', 'TypeScript'],
-      github: 'https://github.com',
-      live: 'https://example.com',
+      description: 'Netflix-style movie browsing platform with trailer playback',
+      longDescription: 'Built a Netflix-style movie browsing platform. Implemented trending, popular, and top-rated movie sections. Stored user search data in Appwrite to generate dynamic trending content. Integrated YouTube API for trailer playback.',
+      image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800',
+      tags: ['React.js', 'Tailwind CSS', 'TMDB API', 'YouTube API', 'Appwrite'],
+      github: 'https://github.com/Omm7/TrailerWave.git',
+      live: 'https://trailer-wave.vercel.app/',
       featured: true,
       size: 'medium'
     },
     {
-      id: 3,
-      title: 'Real-Time Chat App',
+      id: 4,
+      title: 'ATM Simulation System',
       category: 'fullstack',
-      description: 'WebSocket-based messaging platform',
-      longDescription: 'A real-time messaging application supporting group chats, file sharing, and video calls. Built with React, Socket.io, and WebRTC for peer-to-peer communication.',
-      image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800',
-      tags: ['React', 'Socket.io', 'WebRTC'],
-      github: 'https://github.com',
-      live: 'https://example.com',
+      description: 'Desktop-based ATM simulation system with GUI',
+      longDescription: 'Developed a desktop-based ATM simulation system. Implemented account creation, authentication, balance inquiry, deposits, withdrawals, and transaction history. Used MySQL for secure data storage and Java Swing for GUI. Currently for some technical issues, live link is not working.',
+      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800',
+      tags: ['Java', 'Swing/AWT', 'MySQL', 'JDBC'],
+      github: '',
+      live: '',
       featured: false,
       size: 'medium'
     },
     {
-      id: 4,
-      title: 'Portfolio CMS',
-      category: 'fullstack',
-      description: 'Content management system for creatives',
-      longDescription: 'A headless CMS specifically designed for portfolio websites. Features drag-and-drop content builder, media management, and API for easy integration.',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
-      tags: ['Next.js', 'GraphQL', 'PostgreSQL'],
-      github: 'https://github.com',
-      live: 'https://example.com',
-      featured: false,
-      size: 'small'
-    },
-    {
       id: 5,
-      title: 'Weather Dashboard',
+      title: 'Music Player Application',
       category: 'frontend',
-      description: 'Beautiful weather forecasting interface',
-      longDescription: 'An elegant weather application with detailed forecasts, interactive maps, and location-based recommendations. Integrates with multiple weather APIs for accurate data.',
-      image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=800',
-      tags: ['React', 'Weather API', 'Maps'],
-      github: 'https://github.com',
-      live: 'https://example.com',
+      description: 'Responsive music player with playlist management',
+      longDescription: 'Built a responsive music player with playlist management and audio controls. Used Web Audio API for smooth playback and volume control. Stored user preferences and last played track using Local Storage. Designed a clean and interactive user interface. Currently for some technical issues, live link is not working.',
+      image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800',
+      tags: ['React.js', 'JavaScript', 'Web Audio API', 'Local Storage'],
+      github: 'https://github.com/Omm7/spotify_clone',
+      live: '',
       featured: false,
       size: 'small'
     },
     {
       id: 6,
-      title: 'Analytics Platform',
+      title: 'Aesthetic Cafe Website',
       category: 'fullstack',
-      description: 'Data visualization and analytics dashboard',
-      longDescription: 'A powerful analytics platform with real-time data visualization, custom report generation, and predictive analytics. Built for businesses to track and analyze their metrics.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800',
-      tags: ['React', 'D3.js', 'Python'],
-      github: 'https://github.com',
-      live: 'https://example.com',
+      description: 'Modern cafe website with animated UI and shopping cart',
+      longDescription: 'Developed a modern cafe website with animated UI and responsive design. Implemented interactive menu and shopping cart functionality. Built backend services for managing menu and orders.',
+      image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800',
+      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL'],
+      github: 'https://github.com/Omm7/ekaiva-bakehouse',
+      live: 'https://cafe-bakehouse.vercel.app/',
       featured: false,
       size: 'small'
     },
@@ -140,6 +161,7 @@ const Projects = () => {
           <motion.div
             className="projects-grid"
             layout
+            style={{ perspective: '1200px' }}
           >
             <AnimatePresence mode="wait">
               {filteredProjects.map((project, index) => (
@@ -148,11 +170,37 @@ const Projects = () => {
                   className={`project-card project-${project.size}`}
                   layout
                   initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  animate={hoveredCard === project.id ? {
+                    opacity: 1,
+                    scale: 1,
+                    rotateX: mousePosition.x,
+                    rotateY: mousePosition.y,
+                    z: 50
+                  } : {
+                    opacity: 1,
+                    scale: 1,
+                    rotateX: 0,
+                    rotateY: 0,
+                    z: 0
+                  }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -8 }}
+                  transition={{
+                    opacity: { duration: 0.4, delay: index * 0.1 },
+                    scale: { duration: 0.4, delay: index * 0.1 },
+                    rotateX: { type: 'spring', stiffness: 100, damping: 20 },
+                    rotateY: { type: 'spring', stiffness: 100, damping: 20 },
+                    z: { type: 'spring', stiffness: 100, damping: 20 }
+                  }}
+                  whileHover={{
+                    y: -12,
+                    scale: 1.02
+                  }}
+                  onMouseMove={(e) => handleMouseMove(e, project.id)}
+                  onMouseLeave={handleMouseLeave}
                   onClick={() => setSelectedProject(project)}
+                  style={{
+                    transformStyle: 'preserve-3d'
+                  }}
                 >
                   <div className="project-image">
                     <img src={project.image} alt={project.title} />
@@ -171,24 +219,44 @@ const Projects = () => {
                     <h3 className="project-title">{project.title}</h3>
                     <p className="project-description">{project.description}</p>
                     <div className="project-links">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <FiGithub /> Code
-                      </a>
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <FiExternalLink /> Live
-                      </a>
+                      {project.github ? (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <FiGithub /> Code
+                        </a>
+                      ) : (
+                        <span
+                          className="project-link disabled"
+                          title="Currently for some technical issues, link is not working"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <FiCode /> Code
+                        </span>
+                      )}
+                      {project.live ? (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <FiExternalLink /> Live
+                        </a>
+                      ) : (
+                        <span
+                          className="project-link disabled"
+                          title="Currently for some technical issues, link is not working"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <FiExternalLink /> Live
+                        </span>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -224,10 +292,17 @@ const ProjectModal = ({ project, onClose }) => {
       />
       <motion.div
         className="project-modal"
-        initial={{ opacity: 0, scale: 0.9, y: 50 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 50 }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        style={{
+          position: 'fixed',
+          top: '50%',
+          left: '50%',
+          x: '-50%',
+          y: '-50%'
+        }}
       >
         <button className="modal-close" onClick={onClose}>
           <FiX />
@@ -250,22 +325,42 @@ const ProjectModal = ({ project, onClose }) => {
           <p className="modal-description">{project.longDescription}</p>
 
           <div className="modal-actions">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-btn modal-btn-secondary"
-            >
-              <FiGithub /> View Code
-            </a>
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-btn modal-btn-primary"
-            >
-              <FiExternalLink /> Live Demo
-            </a>
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modal-btn modal-btn-secondary"
+              >
+                <FiGithub /> View Code
+              </a>
+            ) : (
+              <button
+                className="modal-btn modal-btn-secondary disabled"
+                title="Currently for some technical issues, link is not working"
+                disabled
+              >
+                <FiCode /> View Code
+              </button>
+            )}
+            {project.live ? (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modal-btn modal-btn-primary"
+              >
+                <FiExternalLink /> Live Demo
+              </a>
+            ) : (
+              <button
+                className="modal-btn modal-btn-primary disabled"
+                title="Currently for some technical issues, link is not working"
+                disabled
+              >
+                <FiExternalLink /> Live Demo
+              </button>
+            )}
           </div>
         </div>
       </motion.div>

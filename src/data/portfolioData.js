@@ -16,12 +16,12 @@ export const testimonials = [
     image: "/assets/omm rout.jpg",
   },
   {
-    name: "Om Prakash Mishra",
+    name: "Omm Prakash Roul",
     role: "Java Developer, Project Team Member",
     rating: 5,
     content:
       "Omm brings clarity and structure to the backend while keeping the user experience in mind. His ability to translate ideas into code has made him a standout contributor. He's dependable, innovative, and leads with quiet confidence.",
-    image: "/assets/om mishra.jpg",
+    image: "/assets/omm prakash roul.jpg",
   },
   {
     name: "Subham Biswal",
@@ -70,31 +70,58 @@ export const skills = [
 
 export const projects = [
   {
-    title: "Movie Web App",
+    title: "Movie Web App (TrailerWave)",
     image: "/assets/movie trailer.png",
-    tech: "React + TMDB API",
+    tech: "React + TMDB API + YouTube API",
     description:
-      "Dynamic movie browsing platform with debounced search, trending section, Tailwind styling, and future-ready trailer overlays — inspired by Netflix.",
-    tags: ["React", "API", "Tailwind"],
+      "Netflix-style movie browsing platform with trending, popular sections, dynamic search stored in Appwrite, and YouTube trailer integration.",
+    tags: ["React", "TMDB API", "YouTube API", "Appwrite", "Tailwind"],
     live: "https://trailer-wave.vercel.app/",
     github: "https://github.com/Omm7/TrailerWave.git",
+  },
+  {
+    title: "Doctor-Patient Portal",
+    image: "/assets/doctor-portal.jpg",
+    tech: "Java + JSP + MySQL + OpenAI",
+    description:
+      "Full-stack web application managing doctor-patient interactions with appointment booking, role-based access, and AI assistance using OpenAI API.",
+    tags: ["Java", "JSP", "MySQL", "OpenAI", "Bootstrap"],
+    github: "#",
+  },
+  {
+    title: "AI-Based Learning Platform",
+    image: "/assets/ai-learning.jpg",
+    tech: "React + Node.js + MySQL + Gemini AI",
+    description:
+      "AI-powered educational platform with interactive support, AI-generated explanations using Gemini API, and REST APIs for content management.",
+    tags: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
+    github: "#",
   },
   {
     title: "ATM Simulation System",
     image: "/assets/atm.jpg",
     tech: "Java Swing + MySQL",
     description:
-      "Simulates real-world ATM operations including login, withdrawal, deposit, and transaction history, fully backed with secure MySQL database.",
-    tags: ["Java", "Swing", "Database"],
+      "Desktop ATM simulation with account creation, authentication, balance inquiry, deposits, withdrawals, and transaction history secured with MySQL.",
+    tags: ["Java", "Swing", "JDBC", "MySQL"],
     github: "https://github.com/Omm7/ATM_Simulation_System.git",
   },
   {
-    title: "Responsive Music Player (Spotify-Inspired)",
+    title: "Music Player (Spotify-Inspired)",
     image: "/assets/spotify clone.png",
-    tech: "HTML, CSS, JavaScript",
+    tech: "React + Web Audio API",
     description:
-      "A sleek music player UI built from scratch, featuring dynamic playlist control, hover animations, and responsive layout mimicking Spotify's interface.",
-    tags: ["Web", "UI/UX", "JavaScript"],
+      "Responsive music player with playlist management, audio controls, Web Audio API integration, and local storage for user preferences.",
+    tags: ["React", "Web Audio API", "JavaScript", "CSS3"],
     github: "https://github.com/Omm7/spotify_clone.git",
+  },
+  {
+    title: "Aesthetic Cafe Website",
+    image: "/assets/cafe.jpg",
+    tech: "React + Node.js + MySQL",
+    description:
+      "Modern cafe website with animated UI, responsive design, interactive menu, shopping cart functionality, and backend services for orders.",
+    tags: ["React", "Node.js", "Express", "MySQL"],
+    github: "#",
   },
 ];

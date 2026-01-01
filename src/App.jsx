@@ -2,6 +2,9 @@ import React from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { CommandPaletteWrapper } from './components/Utilities/CommandPaletteWrapper';
 import { CustomCursorWrapper } from './components/Utilities/CustomCursorWrapper';
+import ParticleBackground from './components/Utilities/ParticleBackground';
+import SpotlightCursor from './components/Utilities/SpotlightCursor';
+import LoadingScreen from './components/Utilities/LoadingScreen';
 import Navigation from './components/Navigation/Navigation';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -47,8 +50,11 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
+        <LoadingScreen duration={2500} />
         <CommandPaletteWrapper>
           <CustomCursorWrapper>
+            <SpotlightCursor />
+            <ParticleBackground />
             <ScrollProgress />
             <div className="app">
               <Navigation />

@@ -22,7 +22,7 @@ export const useKeyboardShortcut = (
       const { ctrl = false, cmd = false, shift = false, alt = false } = modifiers;
 
       // Check if the key matches
-      const keyMatches = event.key.toLowerCase() === key.toLowerCase();
+      const keyMatches = event.key && key && event.key.toLowerCase() === key.toLowerCase();
 
       // Check if modifiers match
       const ctrlMatches = !ctrl || event.ctrlKey;

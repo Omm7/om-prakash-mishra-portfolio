@@ -70,14 +70,22 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow, border-color;
 }
 
 .project-card:hover {
-  border-color: var(--accent-primary);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(88, 166, 255, 0.6);
+  box-shadow: 
+    0 20px 60px rgba(88, 166, 255, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, 
+    var(--color-bg) 0%, 
+    rgba(88, 166, 255, 0.05) 100%);
 }
 
 /* Bento grid sizes */
@@ -102,6 +110,12 @@
   width: 100%;
   height: 250px;
   overflow: hidden;
+  transform: translateZ(20px);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .project-image {
+  transform: translateZ(30px);
 }
 
 .project-large .project-image {
@@ -138,7 +152,9 @@
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .project-card:hover .project-overlay {
@@ -172,6 +188,12 @@
   flex-direction: column;
   gap: var(--spacing-md);
   flex: 1;
+  transform: translateZ(10px);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .project-content {
+  transform: translateZ(20px);
 }
 
 .project-tags {
@@ -234,6 +256,19 @@
   transform: translateY(-2px);
 }
 
+.project-link.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.project-link.disabled:hover {
+  background: var(--color-bgSecondary);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  transform: none;
+}
+
 /* === PROJECT MODAL === */
 .modal-backdrop {
   position: fixed;
@@ -248,9 +283,6 @@
 
 .project-modal {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   width: min(900px, 90vw);
   max-height: 85vh;
   background: var(--color-bgSecondary);
@@ -381,6 +413,17 @@
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   transform: translateY(-2px);
+}
+
+.modal-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.modal-btn.disabled:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 /* === THEME VARIATIONS === */

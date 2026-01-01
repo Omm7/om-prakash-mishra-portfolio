@@ -125,9 +125,9 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            data-text="Om Prakash Mishra"
+            data-text="Omm Prakash Roul"
           >
-            <span className="gradient-text">Om Prakash Mishra</span>
+            <span className="gradient-text">Omm Prakash Roul</span>
           </motion.h1>
 
           {/* Dynamic role with typing effect */}
@@ -152,9 +152,9 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.6 }}
           >
-            Crafting pixel-perfect experiences and building scalable solutions.
+            Final-year Computer Science student with expertise in full-stack development, Java backend systems, and modern web frameworks.
             <br />
-            Passionate about innovation, clean code, and making the web beautiful.
+            Passionate about building database-driven applications, API-integrated platforms, and AI-powered solutions.
           </motion.p>
 
           {/* CTA Buttons with magnetic effect */}
@@ -197,10 +197,10 @@ const Hero = () => {
             transition={{ delay: 1.2, duration: 0.6 }}
           >
             {[
-              { icon: 'github', url: 'https://github.com', label: 'GitHub' },
-              { icon: 'linkedin', url: 'https://linkedin.com', label: 'LinkedIn' },
-              { icon: 'twitter', url: 'https://twitter.com', label: 'Twitter' },
-              { icon: 'email', url: 'mailto:contact@example.com', label: 'Email' }
+              { icon: 'github', url: 'https://github.com/Omm7', label: 'GitHub' },
+              { icon: 'linkedin', url: 'https://www.linkedin.com/in/omm-prakash-roul', label: 'LinkedIn' },
+              { icon: 'dev', url: 'https://lnkd.in/gYePAYaQ', label: 'DEV Community' },
+              { icon: 'envelope', url: 'mailto:roulommprakash5@gmail.com', label: 'Email' }
             ].map((social, index) => (
               <motion.a
                 key={social.icon}
@@ -249,8 +249,8 @@ const Hero = () => {
             <div className="visual-inner">
               {/* Placeholder for avatar/3D model */}
               <img 
-                src="/assets/om mishra.jpg" 
-                alt="Om Prakash Mishra"
+                src="/assets/omm prakash roul.jpg" 
+                alt="Omm Prakash Roul"
                 className="hero-avatar"
               />
             </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { FiCode, FiAward, FiUsers, FiTrendingUp, FiMapPin, FiMail, FiGithub, FiLinkedin } from 'react-icons/fi';
 import './About.css';
 
@@ -9,40 +9,40 @@ const About = () => {
 
   // Stats data
   const stats = [
-    { icon: <FiCode />, value: 50, suffix: '+', label: 'Projects Completed' },
-    { icon: <FiAward />, value: 5, suffix: '+', label: 'Years Experience' },
-    { icon: <FiUsers />, value: 30, suffix: '+', label: 'Happy Clients' },
-    { icon: <FiTrendingUp />, value: 98, suffix: '%', label: 'Success Rate' },
+    { icon: <FiCode />, value: 8, suffix: '+', label: 'Projects Completed' },
+    { icon: <FiAward />, value: 3, suffix: '+', label: 'Years Learning' },
+    { icon: <FiUsers />, value: 7, suffix: '', label: 'Tech Skills' },
+
   ];
 
   // Timeline data
   const timeline = [
     {
-      year: '2025',
-      title: 'Senior Full-Stack Developer',
-      description: 'Leading development of enterprise-scale applications with modern tech stacks',
-      icon: <FiCode />,
+      year: '2023-26',
+      title: 'B.Tech Computer Science Engineering',
+      description: 'GITA Autonomous College, Bhubaneswar',
+      icon: <FiAward />,
       color: 'var(--accent-primary)'
     },
     {
-      year: '2023',
-      title: 'Full-Stack Developer',
-      description: 'Built and deployed 20+ production applications using React, Node.js, and cloud services',
-      icon: <FiTrendingUp />,
+      year: '2025',
+      title: 'Web Developer Intern',
+      description: 'Wayspire Ed-Tech Pvt. Ltd. - Developed responsive portfolio websites with HTML, CSS, JavaScript',
+      icon: <FiCode />,
       color: 'var(--accent-secondary)'
     },
     {
-      year: '2021',
-      title: 'Frontend Developer',
-      description: 'Specialized in creating responsive, accessible, and performant web applications',
-      icon: <FiUsers />,
+      year: '2020-23',
+      title: 'Diploma in Computer Science',
+      description: 'Einstein School of Engineering, Bhubaneswar',
+      icon: <FiTrendingUp />,
       color: 'var(--accent-tertiary)'
     },
     {
       year: '2020',
-      title: 'Started Coding Journey',
-      description: 'Began learning web development and fell in love with creating digital experiences',
-      icon: <FiAward />,
+      title: 'Matriculation (10th)',
+      description: 'Saraswati Shishu Vidya Mandir, Cuttack',
+      icon: <FiUsers />,
       color: 'var(--accent-primary)'
     },
   ];
@@ -87,26 +87,34 @@ const About = () => {
             </div>
 
             <div className="profile-info">
-              <h3 className="profile-name">Your Name</h3>
+              <h3 className="profile-name">Omm Prakash Roul</h3>
               <p className="profile-title">Full-Stack Developer</p>
 
               <div className="profile-details">
                 <div className="profile-detail">
-                  <FiMapPin />
-                  <span>San Francisco, CA</span>
+                  <span className="profile-icon" style={{ display: 'inline-flex', alignItems: 'center', color: '#58a6ff' }}>
+                    <FiMapPin style={{ width: '20px', height: '20px', display: 'block' }} />
+                  </span>
+                  <span>Odisha, India</span>
                 </div>
                 <div className="profile-detail">
-                  <FiMail />
-                  <span>hello@example.com</span>
+                  <span className="profile-icon" style={{ display: 'inline-flex', alignItems: 'center', color: '#58a6ff' }}>
+                    <FiMail style={{ width: '20px', height: '20px', display: 'block' }} />
+                  </span>
+                  <span>roulommprakash5@gmail.com</span>
                 </div>
               </div>
 
               <div className="profile-social">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                  <FiGithub />
+                <a href="https://github.com/Omm7" target="_blank" rel="noopener noreferrer" className="social-link" title="GitHub">
+                  <span className="social-icon-wrapper" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <FiGithub style={{ width: '24px', height: '24px', display: 'block' }} />
+                  </span>
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                  <FiLinkedin />
+                <a href="https://www.linkedin.com/in/omm-prakash-roul" target="_blank" rel="noopener noreferrer" className="social-link" title="LinkedIn">
+                  <span className="social-icon-wrapper" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <FiLinkedin style={{ width: '24px', height: '24px', display: 'block' }} />
+                  </span>
                 </a>
               </div>
             </div>
@@ -122,20 +130,19 @@ const About = () => {
             <h3 className="bio-title">Hello! I'm a Developer</h3>
             <div className="bio-content">
               <p>
-                I'm a passionate <strong>Full-Stack Developer</strong> with over 5 years of experience
-                building modern web applications. I specialize in creating scalable, performant, and
-                user-friendly solutions using cutting-edge technologies.
+                I'm a final-year <strong>Computer Science Engineering student</strong> at GITA Autonomous College, Bhubaneswar,
+                with strong hands-on experience in full-stack web development. I specialize in building database-driven applications,
+                API-integrated platforms, and AI-powered web solutions.
               </p>
               <p>
-                My journey in tech started with a curiosity for how things work, and it's evolved into
-                a career where I get to <strong>solve complex problems</strong> and bring ideas to life
-                through code. I love working with <strong>React, Node.js, TypeScript</strong>, and modern
-                cloud platforms.
+                My technical expertise spans across <strong>Java backend systems, React.js frontends</strong>, and modern web frameworks.
+                I'm comfortable working across the complete development lifecycle — from UI design to backend logic and deployment.
+                I love working with <strong>React, Java, Node.js, MySQL</strong>, and integrating AI capabilities.
               </p>
               <p>
-                When I'm not coding, you'll find me exploring new technologies, contributing to open source,
-                or sharing knowledge with the developer community. I believe in <strong>continuous learning</strong>
-                and staying ahead of the curve in this ever-evolving field.
+                When I'm not coding, you'll find me travelling, reading books, or gaming. I believe in <strong>continuous learning</strong>
+                and applying my skills to build scalable and impactful software solutions. My goal is to work in challenging environments
+                where I can grow and contribute meaningfully.
               </p>
             </div>
 

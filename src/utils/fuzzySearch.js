@@ -5,6 +5,10 @@
 export const fuzzySearch = (pattern, text) => {
   if (!pattern) return { match: true, score: 1 };
   
+  // Ensure both pattern and text are strings
+  if (typeof pattern !== 'string') pattern = String(pattern || '');
+  if (typeof text !== 'string') text = String(text || '');
+  
   pattern = pattern.toLowerCase();
   text = text.toLowerCase();
   
@@ -65,6 +69,8 @@ export const fuzzyFilter = (items, query, keys = ['label', 'description']) => {
  * Highlight matching characters in text
  */
 export const highlightMatches = (text, query) => {
+  // Ensure text is a string
+  if (typeof text !== 'string') text = String(text || '');
   if (!query) return [{ text, highlight: false }];
   
   const result = [];

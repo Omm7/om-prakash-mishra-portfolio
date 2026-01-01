@@ -2,9 +2,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCommandPalette } from '../../contexts/CommandPaletteContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { useKeyboardShortcut } from '../../hooks/useKeyboardShortcut';
 import { fuzzyFilter, highlightMatches } from '../../utils/fuzzySearch';
-import { createCommands, getCommandTypeLabel, COMMAND_TYPES } from '../../data/commands';
+import { createCommands, getCommandTypeLabel } from '../../data/commands';
 import './CommandPalette.css';
 
 const CommandPalette = () => {
@@ -27,22 +26,22 @@ const CommandPalette = () => {
   const downloadResume = () => {
     const link = document.createElement('a');
     link.href = '/assets/resume.pdf';
-    link.download = 'Om_Prakash_Mishra_Resume.pdf';
+    link.download = 'Omm_Prakash_Roul_Resume.pdf';
     link.click();
     close();
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('contact@example.com');
+    navigator.clipboard.writeText('roulommprakash5@gmail.com');
     // Show toast notification
     close();
   };
 
   const openSocial = (platform) => {
     const urls = {
-      github: 'https://github.com/yourusername',
-      linkedin: 'https://linkedin.com/in/yourusername',
-      twitter: 'https://twitter.com/yourusername',
+      github: 'https://github.com/Omm7',
+      linkedin: 'https://www.linkedin.com/in/omm-prakash-roul',
+      twitter: 'https://lnkd.in/gYePAYaQ',
     };
     window.open(urls[platform], '_blank');
     close();
@@ -59,22 +58,19 @@ const CommandPalette = () => {
         copyEmail,
         openSocial,
       }),
-    [changeTheme, changeAccent]
+    [scrollTo, changeTheme, changeAccent, downloadResume, copyEmail, openSocial]
   );
 
   // Filter commands based on search
   const filteredCommands = useMemo(() => {
     if (!searchQuery.trim()) {
-      // Show recent commands when no search
-      const recent = recentCommands
-        .map(id => commands.find(cmd => cmd.id === id))
-        .filter(Boolean);
-      return recent.length > 0 ? recent : commands.slice(0, 8);
+      // Show all commands when no search query
+      return commands;
     }
 
     const results = fuzzyFilter(commands, searchQuery, ['label', 'description', 'keywords']);
     return results.map(r => r.item);
-  }, [commands, searchQuery, recentCommands]);
+  }, [commands, searchQuery]);
 
   // Group commands by type
   const groupedCommands = useMemo(() => {
